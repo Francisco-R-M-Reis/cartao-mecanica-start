@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartão de Serviços - Mecânica Start</title>
+    <!-- Inclui o Tailwind CSS para estilização rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* Cor de fundo mais suave */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+        /* Estilo para o modal e overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Cor de overlay mais escura */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            max-width: 90%;
+            width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .close-button {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            cursor: pointer;
+            font-size: 1.75rem;
+            color: #4b5563;
+        }
+        /* Estilo para o spinner de carregamento */
+        .spinner {
+            border: 4px solid #e2e8f0;
+            border-left-color: #3b82f6;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen">
+
+    <!-- Container principal do cartão -->
+    <div class="max-w-xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden p-10 m-4 transition-transform duration-300 transform hover:scale-105">
+        <!-- Logo/Título da oficina -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-black text-slate-800 tracking-tight">Mecânica Start</h1>
+            <p class="text-lg text-slate-500 mt-2">Serviços Automotivos com Qualidade</p>
+        </div>
+        
+        <!-- Seção do mecânico -->
+        <div class="text-center mb-8 border-b pb-6 border-slate-200">
+            <h2 class="text-3xl font-extrabold text-slate-700">José Vitor</h2>
+            <p class="text-lg font-medium text-blue-600 mt-2">Seu mecânico de confiança</p>
+        </div>
+
+        <!-- Seção de contato e serviço -->
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center mb-4">
+                <!-- Ícone do telefone -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-green-500 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <!-- Link para WhatsApp -->
+                <a href="https://wa.me/5547996420129" class="text-2xl font-bold text-slate-700 hover:text-green-600 transition-colors duration-300">(47) 99642-0129</a>
+            </div>
+            
+            <div class="flex items-center justify-center">
+                <!-- Ícone da casa -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-red-500 mr-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <p class="text-xl font-semibold text-slate-700">Atendimento Domiciliar</p>
+            </div>
+        </div>
+
+        <!-- Seção de serviços -->
+        <div class="mt-10">
+            <h3 class="text-2xl font-bold text-slate-800 text-center mb-6">Principais Serviços</h3>
+            <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <li class="flex items-start bg-slate-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <span class="text-blue-500 mr-3 mt-1">
+                        <!-- Ícone de motor -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 8v10l9 6 9-6V8z"></path>
+                            <path d="M3 8l9 6 9-6"></path>
+                            <path d="M12 14V2"></path>
+                        </svg>
+                    </span>
+                    <p class="text-lg text-slate-700 font-medium">Reparo e Manutenção de Motor</p>
+                </li>
+                <li class="flex items-start bg-slate-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <span class="text-blue-500 mr-3 mt-1">
+                        <!-- Ícone de transmissão -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 7.2 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 7.2a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-.09z"></path>
+                        </svg>
+                    </span>
+                    <p class="text-lg text-slate-700 font-medium">Troca de Correias e Embreagem</p>
+                </li>
+                <li class="flex items-start bg-slate-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <span class="text-blue-500 mr-3 mt-1">
+                        <!-- Ícone de suspensão -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2.5 17a2.4 2.4 0 0 1 0-4.8 2.4 2.4 0 0 1 0 4.8zm19 0a2.4 2.4 0 0 1 0-4.8 2.4 2.4 0 0 1 0 4.8zm-11-8v12M12 9l-4-4-4 4m8 0l4-4 4 4"></path>
+                            <path d="M12 2v7"></path>
+                        </svg>
+                    </span>
+                    <p class="text-lg text-slate-700 font-medium">Reparos em Suspensão e Freios</p>
+                </li>
+                <li class="flex items-start bg-slate-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <span class="text-blue-500 mr-3 mt-1">
+                        <!-- Ícone de fluidos -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20"></path>
+                            <path d="M17 17l-5 5-5-5"></path>
+                            <path d="M17 7l-5-5-5 5"></path>
+                        </svg>
+                    </span>
+                    <p class="text-lg text-slate-700 font-medium">Troca de Fluídos e Filtros</p>
+                </li>
+                <li class="flex items-start bg-slate-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <span class="text-blue-500 mr-3 mt-1">
+                        <!-- Ícone de vela/ignição -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                    </span>
+                    <p class="text-lg text-slate-700 font-medium">Sistema de Combustível e Elétrica</p>
+                </li>
+                <li class="flex items-start bg-slate-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <span class="text-blue-500 mr-3 mt-1">
+                        <!-- Ícone de engrenagem -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 7.2 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 7.2a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-.09z"></path>
+                        </svg>
+                    </span>
+                    <p class="text-lg text-slate-700 font-medium">Troca da Junta do Cabeçote</p>
+                </li>
+                <li class="flex items-start bg-slate-50 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow duration-300">
+                    <span class="text-blue-500 mr-3 mt-1">
+                        <!-- Ícone de bomba -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 20a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"></path>
+                            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path>
+                            <path d="M10 2v10l5 5"></path>
+                        </svg>
+                    </span>
+                    <p class="text-lg text-slate-700 font-medium">Troca de Bomba de Combustível</p>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Botão para o diagnóstico com IA -->
+        <div class="mt-10 text-center">
+            <button id="open-modal" class="inline-block px-10 py-4 bg-blue-600 text-white font-bold rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-300 transform hover:-translate-y-1">
+                Diagnóstico com ✨IA
+            </button>
+        </div>
+
+        <!-- Rodapé/CTA original -->
+        <div class="mt-6 text-center">
+            <a href="https://wa.me/5547996420129?text=Olá,%20gostaria%20de%20agendar%20um%20serviço%20automotivo." class="inline-block px-10 py-4 bg-green-500 text-white font-bold rounded-full shadow-lg hover:bg-green-600 transition-colors duration-300 transform hover:-translate-y-1">
+                Agende seu serviço agora!
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal para o diagnóstico com IA -->
+    <div id="ai-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <span id="close-modal" class="close-button">&times;</span>
+            <h3 class="text-3xl font-bold text-slate-800 mb-4 text-center">Diagnóstico Inteligente</h3>
+            <p class="text-sm text-slate-500 mb-6 text-center">Descreva o problema do seu carro e nossa IA irá sugerir o serviço ideal.</p>
+            
+            <form id="diagnosis-form" class="space-y-4">
+                <textarea id="car-problem" class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" placeholder="Ex: 'Meu carro está fazendo um barulho estranho na roda' ou 'O motor está superaquecendo'." required></textarea>
+                <div class="flex items-center justify-center">
+                    <button type="submit" class="w-full px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        Analisar Problema ✨
+                    </button>
+                </div>
+            </form>
+            
+            <div id="diagnosis-results" class="mt-8 p-4 bg-gray-100 rounded-lg hidden">
+                <div id="loading-spinner" class="flex justify-center items-center hidden">
+                    <div class="spinner"></div>
+                </div>
+                <div id="result-text" class="text-slate-700 leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Lógica para o modal
+        const openModalBtn = document.getElementById('open-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const modal = document.getElementById('ai-modal');
+        const diagnosisForm = document.getElementById('diagnosis-form');
+        const problemTextarea = document.getElementById('car-problem');
+        const resultsDiv = document.getElementById('diagnosis-results');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const resultTextDiv = document.getElementById('result-text');
+
+        // Mostra o modal
+        openModalBtn.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+        });
+
+        // Esconde o modal
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            // Limpa os resultados ao fechar
+            resultTextDiv.innerHTML = '';
+            resultsDiv.classList.add('hidden');
+            problemTextarea.value = '';
+        });
+
+        // Submete o formulário e chama a API do Gemini
+        diagnosisForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const userProblem = problemTextarea.value;
+            const services = [
+                "Reparo e Manutenção de Motor",
+                "Troca de Correias e Embreagem",
+                "Reparos em Suspensão e Freios",
+                "Troca de Fluídos e Filtros",
+                "Sistema de Combustível e Elétrica",
+                "Troca da Junta do Cabeçote",
+                "Troca de Bomba de Combustível"
+            ];
+            
+            // Constrói o prompt para a IA
+            const prompt = `
+                Como um assistente de diagnóstico automotivo, analise o problema descrito pelo cliente e sugira qual(is) dos serviços abaixo se aplicam. Seja direto, conciso e use uma linguagem técnica simples. Não adicione informações externas ou diagnóstico de problemas não relacionados. Formate a resposta com uma introdução amigável, seguida da lista de serviços recomendados.
+
+                Problema do cliente: "${userProblem}"
+                
+                Serviços disponíveis na Mecânica Start:
+                ${services.map(s => `- ${s}`).join('\n')}
+            `;
+
+            // Mostra o spinner de carregamento e esconde resultados anteriores
+            loadingSpinner.classList.remove('hidden');
+            resultsDiv.classList.remove('hidden');
+            resultTextDiv.innerHTML = '';
+
+            try {
+                let chatHistory = [];
+                chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+                const payload = { contents: chatHistory };
+                const apiKey = ""
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                
+                if (result.candidates && result.candidates.length > 0 &&
+                    result.candidates[0].content && result.candidates[0].content.parts &&
+                    result.candidates[0].content.parts.length > 0) {
+                    const text = result.candidates[0].content.parts[0].text;
+                    resultTextDiv.innerHTML = text.replace(/\n/g, '<br>');
+                } else {
+                    resultTextDiv.innerHTML = 'Desculpe, não foi possível analisar o problema. Tente novamente.';
+                }
+            } catch (error) {
+                console.error('Erro ao chamar a API:', error);
+                resultTextDiv.innerHTML = 'Ocorreu um erro ao processar sua solicitação. Por favor, tente novamente mais tarde.';
+            } finally {
+                // Esconde o spinner após a conclusão
+                loadingSpinner.classList.add('hidden');
+            }
+        });
+
+    </script>
+</body>
+</html>
